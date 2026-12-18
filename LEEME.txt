@@ -1,0 +1,92 @@
+SCORPION GYM
+Control de gimnasio y membresías
+Versión 1.0 · Desarrollado por Scorpion Security (San Juan del Río, Qro.)
+======================================================================
+
+REQUISITOS
+  - Java JDK 17 o superior
+  - Apache NetBeans (proyecto Java con Ant)
+  - MySQL Server 8.0 o superior (y opcionalmente MySQL Workbench)
+
+INSTALACIÓN EN 4 PASOS
+  1. Base de datos: importe database/scorpion_gym.sql
+       Terminal:   mysql -u root -p < database/scorpion_gym.sql
+       (sin contraseña de MySQL:  mysql -u root < database/scorpion_gym.sql)
+       Workbench:  File > Open SQL Script > ejecutar todo (icono del rayo)
+     Esto crea la base scorpion_gym con datos de ejemplo.
+     ATENCIÓN: si la base ya existe, la reemplaza.
+
+  2. Conexión: abra db.properties (carpeta principal del proyecto) y escriba
+     la contraseña de su MySQL después de db.password= (déjelo vacío si no tiene).
+
+  3. Abra el proyecto en NetBeans: File > Open Project > carpeta ScorpionGym.
+
+  4. Ejecute con F6 (Run). Usuarios iniciales:
+       admin       / admin123       (Administrador)
+       recepcion   / recepcion123   (Recepcionista)
+     Cambie las contraseñas en "Mi perfil" al entrar por primera vez.
+
+FUNCIONES
+  - Recepción: escriba el número de socio o teléfono y presione Enter; el
+    sistema valida la membresía (verde vigente, amarillo por vencer, rojo
+    vencida) y registra la asistencia.
+  - Socios con datos de contacto, emergencia y notas; filtro por estado.
+  - Cobrar membresía: inscripción o renovación (si aún está vigente, la
+    renovación empieza al día siguiente del vencimiento), precio editable para
+    descuentos, recibo impreso e historial de pagos.
+  - Planes: visita, semana, mes, trimestre, anualidad... con días y precio.
+  - Venta de productos (agua, suplementos) con ticket, y control de existencias.
+  - Corte de caja: membresías y productos por forma de pago.
+  - Reportes: pagos, membresías por vencer, vencidas, asistencias, ventas y
+    stock bajo; exportación a CSV (Excel).
+  - Usuarios con roles, contraseñas cifradas y configuración del negocio.
+
+PERMISOS
+  Administrador: todo el sistema.
+  Recepcionista: Recepción, Socios, Cobrar membresía, Venta de productos,
+  Productos (solo consulta), Corte de caja y Mi perfil.
+
+EDITAR LAS PANTALLAS SIN CÓDIGO
+  Todas las pantallas están en el paquete Views y se editan con el diseñador
+  visual de NetBeans: abra el archivo (por ejemplo Views/SalesPanel.java) y
+  elija la pestaña "Design". Puede mover, redimensionar, cambiar textos,
+  colores y fuentes arrastrando y usando la ventana Properties.
+    - LoginView .......... pantalla de ingreso
+    - MainView ........... menú lateral y encabezado
+    - *Panel ............. cada módulo del menú
+  Conserve los nombres de variable de los controles (por ejemplo
+  txt_sale_code, btn_sale_charge): la lógica los usa por nombre.
+
+PERSONALIZAR LA MARCA
+  - Nombre, dirección, teléfono, RFC, mensaje y ancho del ticket:
+    menú Configuración (se guardan en la base de datos).
+  - Nombre del sistema y colores: Models/AppInfo.java
+  - Logotipos e iconos: carpeta src/Images (logo_menu.png, logo_login.png,
+    logo_ticket.png en blanco y negro para impresora térmica, app_icon_*.png).
+
+TICKETS E IMPRESIÓN
+  Al cobrar aparece la vista previa del ticket. "Imprimir" abre el diálogo de
+  Windows: elija su impresora de tickets (58 u 80 mm) o "Microsoft Print to
+  PDF" para guardarlo como PDF. Los tickets se reimprimen desde Reportes con
+  doble clic.
+
+ENTREGAR A UN CLIENTE (EJECUTABLE)
+  En NetBeans: Clean and Build (Shift+F11). Se crea la carpeta dist con
+  ScorpionGym.jar y la carpeta lib. Copie dist completa a la computadora del
+  cliente junto con db.properties y ejecute:  java -jar ScorpionGym.jar
+  (o doble clic en el .jar si Java está asociado).
+
+RESPALDOS
+  MySQL Workbench > Server > Data Export > scorpion_gym > Export to Self-Contained File.
+
+ESTRUCTURA DEL CÓDIGO
+  Models ....... acceso a datos (consultas parametrizadas, transacciones)
+  Controllers .. lógica de cada pantalla
+  Views ........ pantallas (.form editables en NetBeans)
+  Utils ........ tema visual, validaciones, fechas, dinero, configuración
+  Main.App ..... punto de entrada
+
+NOTA DE LICENCIAS
+  El driver lib/mysql-connector-j-9.0.0.jar es de Oracle (GPLv2 con excepción
+  FOSS). Revise sus términos si distribuye el sistema comercialmente o pida
+  al cliente descargarlo de dev.mysql.com.
