@@ -1,22 +1,20 @@
-# 🏋️ Scorpion Gym — Control de gimnasio y membresías (Java + MySQL)
+# Scorpion Gym · Control de gimnasio y membresías
 
 Sistema de escritorio para gimnasios: control de acceso de socios con semáforo de membresía, cobro de inscripciones y renovaciones con recibo, planes, venta de productos, corte de caja y reportes de membresías por vencer. Hecho en **Java Swing (NetBeans)** con **MySQL**.
 
-> Desarrollado por **Scorpion Security** — San Juan del Río, Querétaro.
-> ¿Tienes un gimnasio? Lo instalamos y adaptamos a tu medida. 👉 [Contáctanos](#-scorpion-security--trabajos-a-la-medida)
+<img alt="Java: 17+" src="https://img.shields.io/badge/Java-17%2B-ED8B00?style=flat-square&logo=openjdk&logoColor=white"> <img alt="MySQL: 8" src="https://img.shields.io/badge/MySQL-8-4479A1?style=flat-square&logo=mysql&logoColor=white"> <img alt="NetBeans: Ant" src="https://img.shields.io/badge/NetBeans-Ant-1B6AC6?style=flat-square&logo=apachenetbeanside&logoColor=white"> <img alt="Plataforma: Escritorio" src="https://img.shields.io/badge/Plataforma-Escritorio-555555?style=flat-square">
 
-<p align="center">
-  <img src="docs/capturas/02_acceso_1001.png" alt="Recepción y control de acceso" width="48%">
-  <img src="docs/capturas/03_cobrar_membresia.png" alt="Cobrar membresía" width="48%">
-</p>
-<p align="center">
-  <img src="docs/capturas/07_socios.png" alt="Socios" width="48%">
-  <img src="docs/capturas/15_rep_porvencer.png" alt="Membresías por vencer" width="48%">
-</p>
+**Contenido:** [Capturas](#capturas) · [Funciones](#funciones) · [Requisitos](#requisitos) · [Instalación](#instalación) · [Estructura](#estructura) · [Contacto](#scorpion-security)
 
----
+## Capturas
 
-## ✨ Funciones
+<table>
+<tr><td align="center"><img src="docs/capturas/02_acceso_1001.png" alt="Recepción y control de acceso" width="400"><br>Recepción y control de acceso</td><td align="center"><img src="docs/capturas/07_socios.png" alt="Socios" width="400"><br>Socios</td></tr>
+<tr><td align="center"><img src="docs/capturas/03_cobrar_membresia.png" alt="Cobro de membresía" width="400"><br>Cobro de membresía</td><td align="center"><img src="docs/capturas/10_corte.png" alt="Corte de caja" width="400"><br>Corte de caja</td></tr>
+<tr><td align="center"><img src="docs/capturas/15_rep_porvencer.png" alt="Membresías por vencer" width="400"><br>Membresías por vencer</td><td align="center"><img src="docs/capturas/04_recibo.png" alt="Recibo" width="180"><br>Recibo</td></tr>
+</table>
+
+## Funciones
 
 | Módulo | Qué hace |
 |---|---|
@@ -31,14 +29,14 @@ Sistema de escritorio para gimnasios: control de acceso de socios con semáforo 
 
 Todas las pantallas se editan de forma **visual** en el diseñador de NetBeans (pestaña *Design*), sin tocar código.
 
-## 🧰 Requisitos
+## Requisitos
 
 - JDK 17 o superior
 - Apache NetBeans (proyecto Ant)
 - MySQL 8 o superior
 - MySQL Connector/J 9.0.0 (incluido en `lib/`)
 
-## 🚀 Instalación
+## Instalación
 
 1. Importa `database/scorpion_gym.sql` en MySQL (crea la base `scorpion_gym` con datos de ejemplo).
 2. Edita `db.properties` con tu contraseña de MySQL (déjala vacía si no tienes).
@@ -48,26 +46,34 @@ Todas las pantallas se editan de forma **visual** en el diseñador de NetBeans (
 
 Instrucciones completas en [LEEME.txt](LEEME.txt).
 
+## Estructura
+
+```
+src/
+├── Main/          Punto de entrada
+├── Controllers/   Lógica de cada pantalla
+├── Models/        Acceso a datos y transacciones
+├── Views/         Pantallas (.form editables en NetBeans)
+├── Utils/         Tema visual, validaciones, dinero y configuración
+└── Images/        Logotipos e íconos
+database/          scorpion_gym.sql: estructura y datos de ejemplo
+docs/capturas/     Imágenes de este README
+lib/               MySQL Connector/J
+db.properties      Conexión a MySQL
+```
+
+> Las cuentas y los datos incluidos son de ejemplo. Cambia las contraseñas antes de usar el sistema en un negocio real.
+
+## Scorpion Security
+
+Desarrollamos sistemas a la medida, apps Android, proyectos IoT e inteligencia artificial, y damos soporte técnico, cursos y asesorías. San Juan del Río, Querétaro (Zona Oriente).
+
+**¿Quieres este sistema en tu negocio, o uno personalizado?** Escríbenos y lo cotizamos.
+
+[WhatsApp](https://wa.me/524271221183) · [YouTube](https://www.youtube.com/@AprendamosconScorpionSecurity) · [TikTok](https://www.tiktok.com/@scorpionmarcosanchez) · [Instagram](https://www.instagram.com/scorpion_marco_sanchez)
+
+Más proyectos en [github.com/ScorpionSecurity](https://github.com/ScorpionSecurity).
+
 ---
 
-## 🦂 Scorpion Security — Trabajos a la medida
-
-En **Scorpion Security** desarrollamos soluciones tecnológicas para negocios, escuelas y emprendedores:
-
-- 💻 **Sistemas a la medida**: punto de venta para tiendas, farmacias y gimnasios, inventario, cobranza y más (Java, Python, MySQL).
-- 📱 **Aplicaciones Android** para tu negocio.
-- 🌐 **Proyectos IoT** con ESP32 y Arduino: monitoreo, sensores, domótica y Home Assistant.
-- 🤖 **Inteligencia artificial y visión por computadora** (YOLO, OpenCV, TinyML).
-- 🛠️ **Soporte técnico** a computadoras y laptops.
-- 🎓 **Cursos y asesorías** de programación, IoT e IA.
-
-📍 San Juan del Río, Querétaro (Zona Oriente)
-▶️ YouTube: [@AprendamosconScorpionSecurity](https://www.youtube.com/@AprendamosconScorpionSecurity)
-🎵 TikTok / Instagram: **@scorpionmarcosanchez**
-📂 Más proyectos: [github.com/ScorpionSecurity](https://github.com/ScorpionSecurity)
-
-**¿Quieres este sistema instalado en tu negocio o uno personalizado? Escríbenos por cualquiera de nuestras redes y cotizamos tu proyecto.**
-
----
-
-<sub>© Scorpion Security — Marco Sánchez. El código se comparte como muestra de portafolio.</sub>
+<sub>© Scorpion Security, Marco Sánchez. El código se comparte como muestra de portafolio.</sub>

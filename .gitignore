@@ -1,0 +1,11 @@
+# NetBeans / Java
+build/
+dist/
+nbproject/private/
+*.class
+
+# Sistema y Office
+Thumbs.db
+desktop.ini
+.DS_Store
+~$*
